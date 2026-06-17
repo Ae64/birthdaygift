@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0d2e" />
+  <title>A Birthday Adventure 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- twinkling pixel star background -->
+  <div id="stars"></div>
+
+  <!-- ============ TITLE SCREEN ============ -->
+  <section class="screen active" id="screen-title">
+    <div class="title-art" id="title-heart"></div>
+    <h1 class="game-title">HAPPY<br/>BIRTHDAY</h1>
+    <p class="subtitle" id="title-subtitle"></p>
+    <button class="btn btn-big blink" id="start-btn">▶ START</button>
+    <button class="btn btn-small" id="settings-btn">⚙ Customise</button>
+    <p class="hint">made with 💖 just for you</p>
+  </section>
+
+  <!-- ============ LEVEL MAP / SELECT ============ -->
+  <section class="screen" id="screen-map">
+    <h2 class="screen-head">Choose your level</h2>
+    <div class="map">
+      <button class="level-node" data-level="1">
+        <span class="node-num">1</span>
+        <span class="node-name">The Memory Match</span>
+        <span class="node-sub">Trivia about us</span>
+        <span class="node-lock">🔓</span>
+      </button>
+      <button class="level-node locked" data-level="2">
+        <span class="node-num">2</span>
+        <span class="node-name">Matching Hearts</span>
+        <span class="node-sub">Flip & match</span>
+        <span class="node-lock">🔒</span>
+      </button>
+      <button class="level-node locked" data-level="3">
+        <span class="node-num">3</span>
+        <span class="node-name">Catch My Love</span>
+        <span class="node-sub">Catch the hearts</span>
+        <span class="node-lock">🔒</span>
+      </button>
+      <button class="level-node locked" data-level="finale">
+        <span class="node-num">★</span>
+        <span class="node-name">Your Gift</span>
+        <span class="node-sub">A message for you</span>
+        <span class="node-lock">🔒</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ LEVEL 1: TRIVIA ============ -->
+  <section class="screen" id="screen-l1">
+    <div class="topbar">
+      <button class="btn btn-small back-btn">‹ Map</button>
+      <span class="progress-pill" id="l1-progress">1 / 10</span>
+    </div>
+
+    <!-- YOU (the boy) at the top -->
+    <div class="npc-area boy-area">
+      <div class="char-sprite" id="npc-sprite"></div>
+      <div class="speech" id="l1-speech-boy"></div>
+    </div>
+
+    <div class="q-card">
+      <p class="question" id="l1-question"></p>
+      <div class="options" id="l1-options"></div>
+    </div>
+
+    <!-- HER (Maariyah) at the bottom — she answers -->
+    <div class="npc-area girl-area">
+      <div class="speech speech-right" id="l1-speech-girl"></div>
+      <div class="char-sprite" id="girl-sprite"></div>
+    </div>
+  </section>
+
+  <!-- ============ LEVEL 2: MATCHING ============ -->
+  <section class="screen" id="screen-l2">
+    <div class="topbar">
+      <button class="btn btn-small back-btn">‹ Map</button>
+      <span class="progress-pill" id="l2-progress">0 / 6</span>
+    </div>
+    <p class="level-intro" id="l2-intro"></p>
+    <div class="match-board" id="l2-board"></div>
+    <div class="memory-pop" id="l2-pop"></div>
+  </section>
+
+  <!-- ============ LEVEL 3: CATCH ============ -->
+  <section class="screen" id="screen-l3">
+    <div class="topbar">
+      <button class="btn btn-small back-btn">‹ Map</button>
+      <span class="progress-pill" id="l3-score">0 / 15</span>
+      <span class="progress-pill" id="l3-lives">❤❤❤</span>
+    </div>
+    <p class="level-intro" id="l3-intro"></p>
+    <div class="catch-stage" id="l3-stage">
+      <div id="l3-basket"></div>
+    </div>
+  </section>
+
+  <!-- ============ FINALE ============ -->
+  <section class="screen" id="screen-finale">
+    <div id="finale-fireworks"></div>
+    <div class="cake" id="finale-cake"></div>
+    <h2 class="finale-title" id="finale-title"></h2>
+    <div class="letter" id="finale-letter"></div>
+    <p class="signoff" id="finale-signoff"></p>
+    <button class="btn btn-small" id="replay-btn">↺ Play again</button>
+  </section>
+
+  <!-- ============ SETTINGS / CUSTOMISE ============ -->
+  <section class="screen" id="screen-settings">
+    <div class="topbar">
+      <button class="btn btn-small" id="settings-back">‹ Back</button>
+      <span class="progress-pill">⚙ Customise</span>
+      <button class="btn btn-small" id="settings-save">💾 Save</button>
+    </div>
+    <p class="level-intro">Change anything below — it's saved on this device and remembered next time. 💾</p>
+    <div id="settings-body"></div>
+    <div class="settings-actions">
+      <button class="btn" id="settings-save2">💾 Save changes</button>
+      <button class="btn btn-small" id="settings-reset">↺ Reset to defaults</button>
+    </div>
+  </section>
+
+  <!-- ============ OVERLAYS ============ -->
+  <!-- jumpscare broken heart -->
+  <div id="jumpscare">
+    <div id="jumpscare-heart"></div>
+    <div id="crack-overlay"></div>
+  </div>
+
+  <!-- level complete -->
+  <div id="level-complete">
+    <div class="lc-box">
+      <div class="lc-stars">⭐ ⭐ ⭐</div>
+      <h2 class="lc-title">LEVEL CLEAR!</h2>
+      <p class="lc-msg" id="lc-msg"></p>
+      <button class="btn btn-big" id="lc-next">Continue ▶</button>
+    </div>
+  </div>
+
+  <!-- tap to enable sound on mobile -->
+  <div id="sound-gate">
+    <div class="gate-box">
+      <div class="gate-heart"></div>
+      <p>For the full experience,<br/>turn your volume up 🔊</p>
+      <button class="btn btn-big" id="gate-btn">I'm ready 💖</button>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
